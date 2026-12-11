@@ -1,0 +1,73 @@
+{
+  "title": "Torneo de Campeones",
+  "language": [
+    "en",
+    "es"
+  ],
+  "hook": "Forja tu destino de campeon",
+  "game_overview": "Juego de estrategia t\u00e1ctica 3D donde lanzas dados r\u00fanicos, equipas orbes y desatas titanes en tableros hexagonales con un completo bazar m\u00edstico de compra y venta.",
+  "artstyle": "fantasy",
+  "genre": "board_card",
+  "winning_condition": "Vencer a los 12 duelistas de la callejuela y coronarte campeon invicto en la Gran Final del Torneo del Legado.",
+  "losing_condition": "Quedarte sin puntos de vida en cualquier combate de la Callejuela o del Gran Torneo.",
+  "player_mode": "single_player",
+  "supported_orientations": [
+    "landscape",
+    "wide"
+  ],
+  "input_methods": [
+    "mouse",
+    "touch"
+  ],
+  "score_options": {
+    "score_type": "points",
+    "score_order": "higher_is_better"
+  },
+  "low_end_device_support": false,
+  "mobile_playable": true,
+  "content_descriptors": [],
+  "controls": [
+    {
+      "input": "Left Mouse Click / Tap",
+      "action": "Select friendly summoner or creature, choose hex tile to move, attack enemy, or target spells."
+    },
+    {
+      "input": "Roll Dice Button / Tap",
+      "action": "Draw and roll 3 dice from your 24-dice battle deck to unlock summons, doubles, and legendary triples."
+    },
+    {
+      "input": "End Turn Button / Spacebar",
+      "action": "Conclude your turn and hand initiative over to the AI rival summoner."
+    },
+    {
+      "input": "Spell Bar Buttons / Tap",
+      "action": "Cast tactical spells (Lightning Bolt, Divine Shield, Arcane Storm) using acquired mana."
+    },
+    {
+      "input": "Virtual Touch Buttons",
+      "action": "Touch-friendly on-screen tactical action buttons for mobile devices."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Clonaci\u00f3n con ID \u00danico en Recompensas de Orbes y Venta Defensiva por findIndex en ShopView",
+      "content": "Se implement\u00f3 la soluci\u00f3n recomendada para la gesti\u00f3n y venta de orbes en 'App.tsx' y 'ShopView.tsx': 1) En 'App.tsx', al recompensar al jugador con un orbe tras repetir el Torneo, se clona el objeto con un identificador un\u00edvoco: '{ ...chosenOrb, id: `o_med_${Date.now()}_${Math.random().toString(36).substr(2, 4)}` }', evitando referencias mutables compartidas y colisiones de clave. 2) En 'ShopView.tsx', se reforz\u00f3 la venta defensiva de orbes para eliminar \u00fanicamente la primera coincidencia usando 'findIndex' ('targetIdx !== -1 ? prev.filter((_, idx) => idx !== targetIdx) : prev.filter((_, idx) => idx !== oIdx)'), previniendo que se borren por error m\u00faltiples instancias id\u00e9nticas ante dobles clics o colecciones con IDs similares.",
+      "summary": "IDs \u00fanicos al clonar orbes de recompensa y eliminaci\u00f3n defensiva por findIndex en ShopView."
+    },
+    {
+      "title": "Redise\u00f1o del Taller de Dados al Estilo del C\u00f3dice con Iconos Luminosos",
+      "content": "Se reestructur\u00f3 'WorkshopView.tsx' para replicar fielmente la est\u00e9tica y navegaci\u00f3n limpia de 'CodexView.tsx': 1) La pantalla principal del Taller muestra el fondo panor\u00e1mico completo con vi\u00f1eta radial, cabecera minimalista (t\u00edtulo din\u00e1mico seg\u00fan secci\u00f3n y bot\u00f3n vertical luminoso VOLVER con 'icono_salir.webp', sin contador de oro) y un panel informativo inferior interactivo que permite entrar directamente a la secci\u00f3n activa. 2) A la izquierda se dispuso una columna vertical de 4 iconos luminosos con resplandor radial, mezcla 'screen' y punto indicador para entrar a cada pantalla del Taller: 'DADOS EQUIPADOS', 'INVENTARIO' (Reserva), 'COFRE DE ORBES' y 'FUSI\u00d3N DE DADOS'. 3) Al entrar a una pantalla se abre directamente su modal de gesti\u00f3n sin burbujas ni pesta\u00f1as superiores redundantes de navegaci\u00f3n ni visualizaci\u00f3n de oro, regresando con el bot\u00f3n VOLVER a la vista de iconos del Taller.",
+      "summary": "Estilo limpio del Taller id\u00e9ntico al C\u00f3dice: sin visualizaci\u00f3n de oro ni burbujas internas de navegaci\u00f3n."
+    },
+    {
+      "title": "Correcci\u00f3n de Recorte de Iconos y Fondo del Taller de Dados",
+      "content": "Se subsanaron dos defectos visuales en el Taller de Dados ('WorkshopView.tsx' y 'App.tsx') y se homolog\u00f3 el Grimorio ('GrimoireView.tsx'): 1) Se elimin\u00f3 la caja restrictiva ('overflow-y-auto' y 'overflow-hidden' sobre los botones escalados) en la columna lateral de iconos, permitiendo que al agrandarse ('scale-125') los 4 iconos y su halo luminoso se desplieguen \u00edntegros sin recortarse en los bordes. 2) En 'App.tsx' ('FullscreenWorkshopBackground'), se priorizaron las rutas can\u00f3nicas verificadas del fondo del taller ('forja.webp', 'forja_fondo.webp', 'fondo_taller.webp') y se elimin\u00f3 el envoltorio adicional opaco para cargar la imagen de fondo al instante sin cascadas de errores 404.",
+      "summary": "Iconos sin caja limitadora de recorte y carga inmediata del fondo oficial en WorkshopView."
+    },
+    {
+      "title": "Redise\u00f1o de la Gran Forja al Estilo del C\u00f3dice con Iconos Luminosos",
+      "content": "Se reestructur\u00f3 'ForgeView.tsx' para seguir exactamente la est\u00e9tica y navegaci\u00f3n limpia de 'CodexView.tsx' y 'WorkshopView.tsx': 1) La pantalla principal de la Gran Fragua exhibe el fondo panor\u00e1mico completo con vi\u00f1eta radial, cabecera minimalista (t\u00edtulo din\u00e1mico seg\u00fan secci\u00f3n y bot\u00f3n vertical luminoso VOLVER con 'icono_salir.webp', sin visualizaci\u00f3n de oro) y un panel informativo inferior interactivo para acceder a cada apartado. 2) A la izquierda se dispuso una columna vertical sin recorte de 3 iconos luminosos con resplandor radial, mezcla 'screen' y punto indicador para entrar a cada pantalla: 'FORJAR DADOS' ('icono_forja_dados.webp'), 'CRISTALIZAR ORBES' ('icono_forja_orbes.webp') y 'MATERIALES' ('icono_forja_materiales.webp'). 3) Al abrir una secci\u00f3n se despliega directamente su contenido transl\u00facido sin burbujas ni cuadros redundantes de listado de materiales (mostrando las cantidades directamente sobre las tarjetas/im\u00e1genes), integrando la Maestr\u00eda del Herrero en el panel informativo (con ganancia equilibrada de +15 EXP en acierto y +5 EXP en fallo) y limpiando referencias textuales innecesarias.",
+      "summary": "Redise\u00f1o visual de ForgeView al estilo del C\u00f3dice, t\u00edtulo 'MATERIALES' y ritmo equilibrado de EXP de maestr\u00eda (+15/+5)."
+    }
+  ]
+}

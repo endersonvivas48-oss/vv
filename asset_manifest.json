@@ -1,0 +1,21 @@
+[
+  {
+    "id": "new_asset_1794370212519",
+    "name": "New asset",
+    "art_style": "comics",
+    "category": null,
+    "media_type": "spritesheet",
+    "description": "New asset",
+    "aspect_ratio": "1:1",
+    "usage": "",
+    "chroma_key": true,
+    "prompt": "",
+    "actions": [
+      "IDLE",
+      "WALK",
+      "RUN",
+      "JUMP"
+    ],
+    "resolution": null
+  }
+]
